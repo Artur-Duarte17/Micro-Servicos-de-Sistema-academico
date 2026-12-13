@@ -1,0 +1,24 @@
+[submodule "sd_academico_aluno_service"]
+	path = sd_academico_aluno_service
+	url = https://github.com/Artur-Duarte17/sd_academico_aluno_service.git
+[submodule "sd_academico_disciplina_service"]
+	path = sd_academico_disciplina_service
+	url = https://github.com/Artur-Duarte17/sd_academico_disciplina_service.git
+[submodule "sd_academico_eureka_server"]
+	path = sd_academico_eureka_server
+	url = https://github.com/Artur-Duarte17/sd_academico_eureka_server.git
+[submodule "sd_academico_gateway"]
+	path = sd_academico_gateway
+	url = https://github.com/Artur-Duarte17/sd_academico_gateway.git
+[submodule "sd_academico_historico_service"]
+	path = sd_academico_historico_service
+	url = https://github.com/Artur-Duarte17/sd_academico_historico_service.git
+[submodule "sd_academico_matricula_service"]
+	path = sd_academico_matricula_service
+	url = https://github.com/Artur-Duarte17/sd_academico_matricula_service.git
+[submodule "sd_academico_notificacao_service"]
+	path = sd_academico_notificacao_service
+	url = https://github.com/Artur-Duarte17/sd_academico_notificacao_service.git
+[submodule "sd_academico_turma_service"]
+	path = sd_academico_turma_service
+	url = https://github.com/Artur-Duarte17/sd_academico_turma_service.git
