@@ -15,44 +15,46 @@ O projeto tem como objetivo demonstrar uma arquitetura distribuída baseada em m
 - Matrícula Service
 - Notificação Service
 - Histórico Service
+- API Gateway
 
 ## Organização
 
-Cada microsserviço possui seu próprio repositório. Este repositório contém a documentação central, evidências, diagramas, arquivos de apoio, collection do Postman, relatório e slides.
+Cada microsserviço e componente de infraestrutura possui seu próprio repositório. O repositório centralizador registra os serviços como Git Submodules, fixando os commits utilizados pelo projeto. Esta pasta contém a documentação central, evidências, diagramas, arquivos de apoio, collection do Postman, relatório e slides.
+
+Clone o repositório centralizador com `--recurse-submodules` para obter os serviços. Consulte o [README da raiz](../README.md) para as instruções completas.
 
 ## Subindo o ambiente com Docker Compose
 
 O arquivo `docker-compose.yml` deste repositório sobe **todos** os serviços de uma vez (não é preciso rodar um a um). Só é necessário ter o **Docker** instalado — o build compila cada serviço em containers (Maven + Java 21), você não precisa instalar Java nem Maven localmente.
 
-### 1. Clonar todos os repositórios na mesma pasta
+### 1. Clonar o projeto completo
 
-O compose espera a seguinte estrutura de pastas (todos os repos lado a lado):
-
-```
-Trabalho de Sistemas Distribuidos/
-├── sd_academico_docs/              <- rode o compose a partir daqui
-├── sd_academico_eureka_server/
-├── sd_academico_aluno_service/
-├── sd_academico_disciplina_service/
-├── sd_academico_turma_service/
-├── sd_academico_matricula_service/
-├── sd_academico_notificacao_service/
-└── sd_academico_historico_service/
-```
-
-Os links dos repositórios estão em [links-dos-repos.md](links-dos-repos.md).
-
-### 2. Subir tudo
-
-A partir da pasta `sd_academico_docs`:
+Na pasta em que deseja manter o projeto:
 
 ```bash
-docker compose up --build        # constrói e sobe tudo (use -d para rodar em segundo plano)
-docker compose down              # derruba tudo
-docker compose logs -f matricula-service   # acompanha os logs de um serviço
+git clone --recurse-submodules https://github.com/Artur-Duarte17/Micro-Servicos-de-Sistema-academico.git
+cd Micro-Servicos-de-Sistema-academico
 ```
 
-A primeira execução demora alguns minutos (compila os 7 serviços); depois fica em cache.
+Se o repositório já foi clonado sem os serviços:
+
+```bash
+git submodule update --init --recursive
+```
+
+Os endereços individuais estão em [links-dos-repos.md](links-dos-repos.md).
+
+### 2. Subir o ambiente integrado
+
+A partir da raiz do repositório centralizador:
+
+```bash
+docker compose -f sd_academico_docs/docker-compose.yml up --build
+docker compose -f sd_academico_docs/docker-compose.yml down
+docker compose -f sd_academico_docs/docker-compose.yml logs -f matricula-service
+```
+
+A primeira execução demora alguns minutos, pois compila os serviços definidos no Docker Compose; depois as imagens podem ser reutilizadas em cache. O API Gateway está versionado como submódulo, mas ainda não está incluído na composição Docker atual; sua execução é independente.
 
 ### Portas (no host)
 
