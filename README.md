@@ -56,7 +56,7 @@ Com Docker e Docker Compose instalados, execute a partir da raiz do repositório
 docker compose -f sd_academico_docs/docker-compose.yml up --build
 ```
 
-O arquivo Compose define o RabbitMQ, Eureka e os microsserviços. Consulte [a documentação detalhada](sd_academico_docs/README.md) para entender os fluxos, contratos, portas e conceitos demonstrados.
+O arquivo Compose define o RabbitMQ, Eureka e os microsserviços que compõem o ambiente integrado. O API Gateway está versionado como submódulo, mas ainda não faz parte do Compose atual e precisa ser iniciado separadamente caso seja utilizado. Consulte [a documentação detalhada](sd_academico_docs/README.md) para entender os fluxos, contratos, portas e conceitos demonstrados.
 
 ## Comunicação entre serviços
 
